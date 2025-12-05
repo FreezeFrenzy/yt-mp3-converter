@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: yt-mp3-converter
+    env: python
+    buildCommand: |
+      apt-get update && apt-get install -y ffmpeg
+      pip install -r requirements.txt
+    startCommand: gunicorn yt-mp3-converter-flask:app
+    plan: free
